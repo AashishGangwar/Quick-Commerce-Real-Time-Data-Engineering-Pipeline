@@ -1,0 +1,28 @@
+services:
+  spark-streamer:
+    image: apache/spark:3.5.5
+    container_name: quickcommerce-spark-streamer
+    command:
+      - /opt/spark/bin/spark-submit
+      - --master
+      - local[*]
+      - --conf
+      - spark.jars.ivy=/tmp/spark-ivy
+      - --packages
+      - org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.5
+      - /opt/spark-app/stream_orders.py
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: redpanda:9092
+      KAFKA_TOPIC: order-events
+      SPARK_CHECKPOINT_ROOT: /opt/spark-data/checkpoints
+      SPARK_OUTPUT_ROOT: /opt/spark-data/output
+      SPARK_STARTING_OFFSETS: latest
+      SPARK_WATERMARK: 10 minutes
+      SPARK_TRIGGER: 5 seconds
+      HOME: /tmp
+    volumes:
+      - ./spark:/opt/spark-app:ro
+      - ./data/spark:/opt/spark-data
+    depends_on:
+      - redpanda
+    restart: on-failure

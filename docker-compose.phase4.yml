@@ -1,0 +1,14 @@
+services:
+  dbt-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile.dbt
+    environment:
+      DBT_PG_HOST: postgres
+      DBT_PG_PORT: "5432"
+      DBT_PG_USER: qc_user
+      DBT_PG_PASSWORD: qc_password
+      DBT_PG_DATABASE: quickcommerce
+    depends_on:
+      postgres:
+        condition: service_healthy

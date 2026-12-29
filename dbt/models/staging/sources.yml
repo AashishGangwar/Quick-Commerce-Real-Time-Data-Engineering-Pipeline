@@ -1,0 +1,13 @@
+version: 2
+sources:
+  - name: operational
+    schema: public
+    tables:
+      - name: qc_customers
+      - name: qc_stores
+      - name: qc_products
+      - name: qc_orders
+      - name: qc_order_items
+      - name: qc_payments
+      - name: qc_inventory
+      - name: qc_order_events

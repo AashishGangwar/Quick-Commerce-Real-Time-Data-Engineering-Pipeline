@@ -1,0 +1,13 @@
+quickcommerce_warehouse:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DBT_PG_HOST', 'postgres') }}"
+      port: "{{ env_var('DBT_PG_PORT', '5432') | int }}"
+      user: "{{ env_var('DBT_PG_USER', 'qc_user') }}"
+      password: "{{ env_var('DBT_PG_PASSWORD', 'qc_password') }}"
+      dbname: "{{ env_var('DBT_PG_DATABASE', 'quickcommerce') }}"
+      schema: analytics
+      threads: 4
+      keepalives_idle: 0
